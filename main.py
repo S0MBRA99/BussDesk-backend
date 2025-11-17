@@ -1,5 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,Request
 from starlette.middleware.cors import CORSMiddleware
+
 
 app = FastAPI()
 
@@ -20,9 +21,11 @@ def read_root():
     return {"Hello": "World"}
 
 @app.post("/login")
-def login():
-    return {"Hello": "You are currently logged in"}
+async def login(request: Request):
+    data = await request.json()
+    return {"data owned": data}
 
 @app.post("/register")
-def register():
-    return {"Hello": "You are registered"}
+async def register(request:Request):
+    data = await request.json()
+    return {"Hello": data}
