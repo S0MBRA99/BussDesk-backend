@@ -1,6 +1,9 @@
-from fastapi import FastAPI,Request
+from fastapi import FastAPI, Request
 from starlette.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
+from pydantic import BaseModel, EmailStr
 
+# To start app use: uvicorn main:app --reload
 
 app = FastAPI()
 
@@ -17,15 +20,53 @@ app.add_middleware(
 )
 
 @app.get("/")
-def read_root():
-    return {"Hello": "World"}
+def redirect_to_auth():
+    return RedirectResponse(url="/auth")
 
 @app.post("/login")
 async def login(request: Request):
     data = await request.json()
+    required = [
+        "email",
+        "password"
+    ]
+    for key in required:
+        if key not in data:
+            return {"msn": f"bad request no {key} send"}
+        if not data[key]:
+            return {"msn": f"bad request no content in {key} send"}
     return {"data owned": data}
 
-@app.post("/register")
-async def register(request:Request):
+@app.post("/register/user")
+async def register_user(request: Request):
     data = await request.json()
-    return {"Hello": data}
+    required = [
+        "userName",
+        "userEmail",
+        "userPhone",
+        "userPassword"
+    ]
+    for key in required:
+        if key not in data:
+            return {"msn": f"bad request no {key} send"}
+        if not data[key]:
+            return {"msn": f"bad request no content in {key} send"}
+    return {"data owned": data}
+
+@app.post("/register/company")
+async def register_company(request: Request):
+    data = await request.json()
+    required = [
+        "companyName",
+        "companyEmail",
+        "password",
+        "adminName",
+        "companyPhone",
+        "country"
+    ]
+    for key in required:
+        if key not in data:
+            return {"msn": f"bad request no {key} send"}
+        if not data[key]:
+            return {"msn": f"bad request no content in {key} send"}
+    return {"data owned": data}
