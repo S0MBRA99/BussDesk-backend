@@ -1,0 +1,39 @@
+# 🔐 Archivos sensibles
+.env
+
+# 🐍 Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 📦 Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# 📝 Logs
+*.log
+
+# 💻 IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 💾 Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# 💻 Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 📊 Coverage y tests
+.coverage
+htmlcov/
+.pytest_cache/
