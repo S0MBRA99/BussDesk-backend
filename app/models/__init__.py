@@ -1,15 +1,11 @@
-from sqlalchemy.orm import declarative_base
+# import all models
 
-# Base centralizada para todos los modelos
-Base = declarative_base()
-
-# Importar todos los modelos
 from .user import User
-from .company import Company
-from .company_user import CompanyUser
+from .chat import Chat
+from .links import Links
+from .message import Message
 from .project import Project
-from .department import Department
-from .category import Category
+from .project_member import ProjectMember
+from .task import Task
 from .team import Team
 from .team_member import TeamMember
-from .project_member import ProjectMember

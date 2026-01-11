@@ -1,16 +1,16 @@
-from sqlalchemy import Column, Integer, ForeignKey, UniqueConstraint, DateTime
-from sqlalchemy.orm import relationship
-from datetime import datetime
-from base import Base
+from sqlalchemy import DateTime, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from ..database import Base
 
 class TeamMember(Base):
-    __tablename__ = "team_member"
-    __table_args__ = (UniqueConstraint("team_id", "user_id", name="uix_team_user"),)
+    __tablename__ = "team_members"
 
-    id = Column(Integer, primary_key=True)
-    team_id = Column(Integer, ForeignKey("team.id"), nullable=False)
-    user_id = Column(Integer, ForeignKey("user.id"), nullable=False)
-    joined_at = Column(DateTime, default=datetime.utcnow)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    joined_at: Mapped[str | None] = mapped_column(DateTime)
+
+    team_id: Mapped[int] = mapped_column(ForeignKey("teams.id"), nullable=False)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
 
     team = relationship("Team", back_populates="members")
-    user = relationship("User", back_populates="team_memberships")
+    user = relationship("User")
+    links = relationship("Links", back_populates="team_member", cascade="all, delete-orphan")

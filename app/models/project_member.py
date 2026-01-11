@@ -1,30 +1,20 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, UniqueConstraint
-from sqlalchemy.orm import relationship
-from datetime import datetime
-import uuid
-from base import Base
-
+from sqlalchemy import String, DateTime, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from ..database import Base
 
 class ProjectMember(Base):
-    __tablename__ = "project_member"
-    __table_args__ = (UniqueConstraint("project_id", "user_id", name="uix_project_user"),)
+    __tablename__ = "project_members"
 
-    id = Column(Integer, primary_key=True)
-    project_id = Column(Integer, ForeignKey("project.id"), nullable=False)
-    user_id = Column(Integer, ForeignKey("user.id"), nullable=False)
+    id: Mapped[int] = mapped_column(primary_key=True)
 
-    role = Column(String(50))
-    department_id = Column(Integer, ForeignKey("department.id"), nullable=True)
-    category_id = Column(Integer, ForeignKey("category.id"), nullable=True)
-    team_id = Column(Integer, ForeignKey("team.id"), nullable=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"), nullable=False)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
 
-    invitation_token = Column(String(36), default=lambda: str(uuid.uuid4()), nullable=False)
-    status = Column(String(20), default="PENDING")  # PENDING / ACCEPTED
-    invited_at = Column(DateTime, default=datetime.utcnow)
-    accepted_at = Column(DateTime)
+    role: Mapped[str | None] = mapped_column(String(50))
+    invited_at: Mapped[str | None] = mapped_column(DateTime)
+    accepted_at: Mapped[str | None] = mapped_column(DateTime)
+    status: Mapped[str | None] = mapped_column(String(20))
+    access_token: Mapped[str | None] = mapped_column(String(350))
 
     project = relationship("Project", back_populates="members")
-    user = relationship("User", back_populates="project_memberships")
-    department = relationship("Department")
-    category = relationship("Category")
-    team = relationship("Team")
+    user = relationship("User")

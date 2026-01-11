@@ -1,19 +1,17 @@
-from sqlalchemy import Column, Integer, String, Text, ForeignKey, UniqueConstraint, DateTime
-from sqlalchemy.orm import relationship
-from datetime import datetime
-from base import Base
+from sqlalchemy import String, DateTime, ForeignKey, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from ..database import Base
 
 class Team(Base):
-    __tablename__ = "team"
-    __table_args__ = (UniqueConstraint("name", "category_id", name="uix_team_category"),)
+    __tablename__ = "teams"
 
-    id = Column(Integer, primary_key=True)
-    name = Column(String(100), nullable=False)
-    description = Column(Text)
-    category_id = Column(Integer, ForeignKey("category.id"), nullable=False)
-    created_by = Column(Integer, ForeignKey("user.id"), nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
 
-    category = relationship("Category", back_populates="teams")
-    creator = relationship("User", back_populates="created_teams")
-    members = relationship("TeamMember", back_populates="team")
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"), nullable=False)
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+
+    project = relationship("Project", back_populates="teams")
+    members = relationship("TeamMember", back_populates="team", cascade="all, delete-orphan")
+    chat = relationship("Chat", back_populates="team", uselist=False)

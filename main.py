@@ -2,6 +2,8 @@ from fastapi import FastAPI, Request
 from starlette.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, EmailStr
+from app.database import init_db
+
 
 # To start app use: uvicorn main:app --reload
 
@@ -10,6 +12,8 @@ app = FastAPI()
 origins = [
     "http://localhost:3000",
 ]
+# Create tables
+init_db()
 
 app.add_middleware(
     CORSMiddleware,

@@ -1,30 +1,16 @@
-from sqlalchemy import Column, Integer, String, Text, Date, DateTime, ForeignKey, CheckConstraint
-from sqlalchemy.orm import relationship
-from datetime import datetime
-from base import Base
+from sqlalchemy import String, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from ..database import Base
 
 class Project(Base):
-    __tablename__ = "project"
-    __table_args__ = (
-        CheckConstraint(
-            "(owner_company_id IS NOT NULL AND owner_user_id IS NULL) OR "
-            "(owner_user_id IS NOT NULL AND owner_company_id IS NULL)",
-            name="chk_project_owner"
-        ),
-    )
+    __tablename__ = "projects"
 
-    id = Column(Integer, primary_key=True)
-    name = Column(String(100), nullable=False)
-    description = Column(Text)
-    start_date = Column(Date, nullable=False)
-    end_date = Column(Date)
-    status = Column(String(50), default="ACTIVE")
-    owner_company_id = Column(Integer, ForeignKey("company.id"))
-    owner_user_id = Column(Integer, ForeignKey("user.id"))
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    status: Mapped[str | None] = mapped_column(String(50))
 
-    owner_company = relationship("Company", back_populates="owned_projects")
-    owner_user = relationship("User", back_populates="owned_projects")
-    departments = relationship("Department", back_populates="project")
-    members = relationship("ProjectMember", back_populates="project")
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+
+    creator = relationship("User", back_populates="projects_created")
+    members = relationship("ProjectMember", back_populates="project", cascade="all, delete-orphan")
+    teams = relationship("Team", back_populates="project", cascade="all, delete-orphan")
