@@ -11,8 +11,8 @@ class ProjectMember(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
 
     role: Mapped[str | None] = mapped_column(String(50))
-    invited_at: Mapped[str | None] = mapped_column(DateTime)
-    accepted_at: Mapped[str | None] = mapped_column(DateTime)
+    invited_at: Mapped[str | None] = mapped_column(DateTime(timezone=True))
+    accepted_at: Mapped[str | None] = mapped_column(DateTime(timezone=True))
     status: Mapped[str | None] = mapped_column(String(20))
     access_token: Mapped[str | None] = mapped_column(String(350))
 

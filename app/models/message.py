@@ -7,7 +7,7 @@ class Message(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     text: Mapped[str] = mapped_column(Text, nullable=False)
-    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+    created_at: Mapped[str] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     chat_id: Mapped[int] = mapped_column(ForeignKey("chats.id"), nullable=False)
     created_by: Mapped[int] = mapped_column(ForeignKey("team_members.id"), nullable=False)

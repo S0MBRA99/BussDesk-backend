@@ -14,6 +14,6 @@ class User(Base):
     role: Mapped[str | None] = mapped_column(String(50))
     country: Mapped[str | None] = mapped_column(String(50))
     status: Mapped[str | None] = mapped_column(String(20))
-    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+    created_at: Mapped[str] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     projects_created = relationship("Project", back_populates="creator")

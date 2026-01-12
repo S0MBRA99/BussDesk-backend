@@ -9,7 +9,7 @@ class Task(Base):
     description: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str | None] = mapped_column(String(50))
     priority: Mapped[str | None] = mapped_column(String(50))
-    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+    created_at: Mapped[str] = mapped_column(DateTime(timezone=True), server_default=func.now())
     due_date: Mapped[str | None] = mapped_column(DateTime)
 
     team_id: Mapped[int] = mapped_column(ForeignKey("teams.id"), nullable=False)
